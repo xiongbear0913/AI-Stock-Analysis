@@ -7,6 +7,7 @@ from ai_analysis import analyze_stock
 import json
 from stock_utils import is_valid_stock_id
 
+
 def plot_stock_chart(data, stock_id):
     """繪製股票價格與成交量圖表"""
 
