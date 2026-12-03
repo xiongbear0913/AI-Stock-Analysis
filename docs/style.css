@@ -1,5 +1,8 @@
 
-/* 基本設定 */
+/* ==============================
+   基本設定
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -14,7 +17,10 @@ body {
     line-height: 1.8;
 }
 
-/* 導覽列 */
+/* ==============================
+   導覽列
+============================== */
+
 header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +51,10 @@ nav a:hover {
     color: #38bdf8;
 }
 
-/* 首頁主視覺 */
+/* ==============================
+   首頁主視覺
+============================== */
+
 .hero {
     min-height: 480px;
     display: flex;
@@ -54,7 +63,12 @@ nav a:hover {
     align-items: center;
     text-align: center;
     padding: 80px 20px;
-    background: linear-gradient(135deg, #111827, #172554, #0f172a);
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #172554,
+        #0f172a
+    );
 }
 
 .tag {
@@ -76,6 +90,8 @@ nav a:hover {
     margin-bottom: 30px;
 }
 
+/* 按鈕 */
+
 .btn {
     display: inline-block;
     padding: 12px 30px;
@@ -84,23 +100,30 @@ nav a:hover {
     text-decoration: none;
     border-radius: 8px;
     transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
 }
 
 .btn:hover {
     background: #0369a1;
     transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
 }
 
-/* 內容區塊 */
+/* ==============================
+   內容區塊
+============================== */
+
 .section {
     padding: 75px 10%;
     text-align: center;
+    scroll-margin-top: 90px;
 }
 
 .section h2 {
     font-size: 30px;
     color: #38bdf8;
     margin-bottom: 30px;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
 }
 
 .section > p {
@@ -109,14 +132,16 @@ nav a:hover {
     color: #cbd5e1;
 }
 
-/* 功能卡片 */
+/* ==============================
+   功能卡片
+============================== */
+
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
     margin-top: 35px;
 }
-
 
 .card {
     background: #172033;
@@ -134,7 +159,6 @@ nav a:hover {
     box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
 }
 
-
 .card h3 {
     color: #7dd3fc;
     margin-bottom: 15px;
@@ -144,7 +168,10 @@ nav a:hover {
     color: #cbd5e1;
 }
 
-/* 分析展示區 */
+/* ==============================
+   分析結果展示
+============================== */
+
 .result-box {
     max-width: 850px;
     margin: auto;
@@ -159,13 +186,64 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
+.result-box p {
+    overflow-wrap: anywhere;
+}
+
 .notice {
     color: #fbbf24;
     margin-top: 15px;
     font-size: 14px;
 }
 
-/* 頁尾 */
+/* ==============================
+   比較表格共用樣式
+============================== */
+
+#comparison table,
+#benchmark table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#comparison th,
+#comparison td,
+#benchmark th,
+#benchmark td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#comparison th,
+#benchmark th {
+    background: rgba(0, 200, 255, 0.15);
+    color: #35d9ff;
+    font-weight: bold;
+}
+
+#comparison td,
+#benchmark td {
+    color: #e0eaf5;
+}
+
+#comparison tr:hover td,
+#benchmark tr:hover td {
+    background: rgba(0, 200, 255, 0.07);
+}
+
+/* 表格容器 */
+
+#comparison .result-box,
+#benchmark .result-box {
+    overflow-x: auto;
+}
+
+/* ==============================
+   頁尾
+============================== */
+
 footer {
     text-align: center;
     padding: 30px 15px;
@@ -175,27 +253,16 @@ footer {
     font-size: 14px;
 }
 
+/* ==============================
+   手機版排版
+============================== */
 
-/* 區塊標題視覺效果 */
-.section h2 {
-    text-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
-}
-
-/* 按鈕互動效果 */
-.btn {
-    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
-}
-
-.btn:hover {
-    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
-}
-
-
-/* 手機版排版 */
 @media (max-width: 768px) {
+
     header {
         flex-direction: column;
         gap: 12px;
+        padding: 18px 5%;
     }
 
     nav {
@@ -207,10 +274,20 @@ footer {
 
     nav a {
         margin: 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 60px 20px;
     }
 
     .hero h1 {
         font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 16px;
     }
 
     .cards {
@@ -220,39 +297,18 @@ footer {
     .section {
         padding: 55px 7%;
     }
-}
 
-/* 本機與 Docker 比較表 */
-#comparison table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    overflow: hidden;
-    border-radius: 10px;
-}
+    .section h2 {
+        font-size: 25px;
+    }
 
-#comparison th,
-#comparison td {
-    padding: 16px;
-    text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
+    .result-box {
+        padding: 20px 12px;
+        overflow-x: auto;
+    }
 
-#comparison th {
-    background: rgba(0, 200, 255, 0.15);
-    color: #35d9ff;
-    font-weight: bold;
+    #comparison table,
+    #benchmark table {
+        min-width: 550px;
+    }
 }
-
-#comparison td {
-    color: #e0eaf5;
-}
-
-#comparison tr:hover td {
-    background: rgba(0, 200, 255, 0.07);
-}
-
-#comparison .result-box {
-    overflow-x: auto;
-}
-

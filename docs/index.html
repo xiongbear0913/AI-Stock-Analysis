@@ -9,135 +9,130 @@
 </head>
 <body>
 
+    <!-- 網站導覽列 -->
     <header>
         <div class="logo">AI STOCK ANALYSIS</div>
         <nav>
             <a href="#about">系統介紹</a>
             <a href="#features">功能特色</a>
             <a href="#result">分析展示</a>
+            <a href="#benchmark">AI 模型比較</a>
             <a href="#ai">AI 技術</a>
         </nav>
     </header>
 
+    <!-- 首頁 -->
     <section class="hero">
-        <p class="tag">GEMINI AI POWERED</p>
+        <p class="tag">MULTI-MODEL AI POWERED</p>
         <h1>AI 智慧股票分析系統</h1>
         <p class="subtitle">
-            結合 Python、金融資料與 Gemini AI，
+            結合 Python、金融資料與多種 AI 模型，
             讓歷史股票資料更容易理解。
         </p>
         <a href="#features" class="btn">探索系統</a>
     </section>
 
+    <!-- 系統介紹 -->
     <section id="about" class="section">
         <h2>系統介紹</h2>
         <p>
             本專題使用 Python 取得台灣股票歷史資料，
-            並透過 Gemini AI 分析近期股價趨勢、
+            並透過 Gemini、OpenAI 或 Groq 分析近期股價趨勢、
             價格變化與可能風險，協助使用者理解股票資訊。
         </p>
     </section>
 
+    <!-- 核心功能 -->
     <section id="features" class="section">
         <h2>核心功能</h2>
+
         <div class="cards">
             <div class="card">
                 <h3>股票資料查詢</h3>
-                <p>取得股票近期開盤價、最高價、最低價、收盤價與成交量。</p>
+                <p>
+                    取得股票近期開盤價、最高價、
+                    最低價、收盤價與成交量。
+                </p>
             </div>
+
             <div class="card">
                 <h3>股價圖表展示</h3>
-                <p>使用 Matplotlib 繪製股價與成交量圖表。</p>
+                <p>
+                    使用 Matplotlib 繪製股價與成交量圖表。
+                </p>
             </div>
+
             <div class="card">
-                <h3>Gemini AI 分析</h3>
-                <p>利用 AI 分析近期趨勢、價格變化與潛在風險。</p>
+                <h3>多模型 AI 分析</h3>
+                <p>
+                    支援 Gemini、OpenAI 與 Groq，
+                    分析近期趨勢、價格變化與潛在風險。
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>AI 效能比較</h3>
+                <p>
+                    記錄模型執行時間、分析成功狀態
+                    與輸出格式驗證結果。
+                </p>
             </div>
         </div>
     </section>
 
+    <!-- 股票分析結果 -->
     <section id="result" class="section">
         <h2>分析結果展示</h2>
-        
-<div class="result-box">
-    <h3 id="stock-title">股票分析結果</h3>
 
-    <p><strong>近期趨勢：</strong></p>
-    <p id="trend">等待載入資料...</p>
-
-    <p><strong>價格分析：</strong></p>
-    <p id="price-analysis">等待載入資料...</p>
-
-    <p><strong>風險分析：</strong></p>
-    <p id="risk-analysis">等待載入資料...</p>
-
-    <p><strong>綜合摘要：</strong></p>
-    <p id="summary">等待載入資料...</p>
-
-    <p class="notice">
-        本系統僅供學習與歷史資料分析，不構成投資建議。
-    </p>
-</div>
-
-<script>
-async function loadAnalysis() {
-    try {
-        const response = await fetch("analysis.json");
-
-        if (!response.ok) {
-            throw new Error("找不到分析資料");
-        }
-
-        const data = await response.json();
-        const analysis = data.analysis;
-
-        document.getElementById("stock-title").textContent =
-            "股票分析結果：" + data.stock_id;
-
-        document.getElementById("trend").textContent =
-            analysis.trend;
-
-        document.getElementById("price-analysis").textContent =
-            analysis.price_analysis;
-
-        document.getElementById("risk-analysis").textContent =
-            analysis.risk_analysis;
-
-        document.getElementById("summary").textContent =
-            analysis.summary;
-
-    } catch (error) {
-        document.getElementById("stock-title").textContent =
-            "尚無股票分析資料";
-
-        document.getElementById("trend").textContent =
-            "請先執行 Python 股票分析程式。";
-    }
-}
-
-loadAnalysis();
-</script>
-
-    </section>
-    <section id="usage" class="section">
-        <h2>系統操作方式</h2>
         <div class="result-box">
-            <p>步驟一：安裝 Python 與專案所需套件。</p>
-            <p>步驟二：在專案根目錄設定 Gemini API Key。</p>
-            <p>步驟三：開啟終端機，輸入 <code>uv run main.py</code>。</p>
-            <p>步驟四：輸入台灣上市股票代號，例如 2330。</p>
-            <p>步驟五：系統取得歷史股價資料，並透過 Gemini AI 進行分析。</p>
-            <p>步驟六：分析結果儲存為 JSON，供網站讀取與展示。</p>
-            <p class="notice">目前網站使用範例 JSON 展示版面，並非即時 AI 分析結果。</p>
+            <h3 id="stock-title">股票分析結果</h3>
+
+            <p><strong>近期趨勢：</strong></p>
+            <p id="trend">等待載入資料...</p>
+
+            <p><strong>價格分析：</strong></p>
+            <p id="price-analysis">等待載入資料...</p>
+
+            <p><strong>風險分析：</strong></p>
+            <p id="risk-analysis">等待載入資料...</p>
+
+            <p><strong>綜合摘要：</strong></p>
+            <p id="summary">等待載入資料...</p>
+
+            <p class="notice">
+                本系統僅供學習與歷史資料分析，不構成投資建議。
+            </p>
         </div>
     </section>
 
+    <!-- 系統操作方式 -->
+    <section id="usage" class="section">
+        <h2>系統操作方式</h2>
 
-    <section id="ai" class="section">
-        
+        <div class="result-box">
+            <p>步驟一：安裝 Python 與專案所需套件。</p>
+            <p>步驟二：在專案根目錄設定 .env 與選用的 AI API Key。</p>
+            <p>步驟三：設定 AI_PROVIDER 選擇 Gemini、OpenAI、Groq 或 Mock。</p>
+            <p>步驟四：開啟終端機，輸入 <code>uv run main.py</code>。</p>
+            <p>步驟五：輸入台灣上市股票代號，例如 2330。</p>
+            <p>步驟六：系統取得歷史股價資料並進行 AI 分析。</p>
+            <p>步驟七：分析結果儲存為 JSON，供網站讀取與展示。</p>
+
+            <p class="notice">
+                網站會讀取已儲存的 JSON 分析資料，
+                並非直接在 GitHub Pages 上執行 Python 或 AI API。
+            </p>
+        </div>
+    </section>
+
+    <!-- 本機與 Docker 比較 -->
     <section id="comparison" class="section">
         <h2>本機與 Docker 執行方式比較</h2>
-        <p>本專題提供本機與 Docker 兩種執行方式，方便使用者依照環境選擇。</p>
+
+        <p>
+            本專題提供本機與 Docker 兩種執行方式，
+            方便使用者依照環境選擇。
+        </p>
 
         <div class="result-box">
             <table>
@@ -148,6 +143,7 @@ loadAnalysis();
                         <th>Docker 執行</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr>
                         <td>執行環境</td>
@@ -178,16 +174,183 @@ loadAnalysis();
             </table>
         </div>
     </section>
-    
-        <h2>AI 技術與使用說明</h2>
-        <p>本專題使用 Google Gemini API，透過 Streaming 串流輸出與 Structured Output 結構化輸出產生分析結果。</p>
-        <p>使用者可在本機執行 Python 程式，輸入股票代號進行分析。</p>
+
+    <!-- AI 模型效能比較 -->
+    <section id="benchmark" class="section">
+        <h2>AI 模型效能比較</h2>
+
+        <p>
+            本系統採用統一 AI Provider 介面，
+            支援不同 AI 模型切換，
+            並比較執行時間與輸出格式。
+        </p>
+
+        <div class="result-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>模型</th>
+                        <th>執行狀態</th>
+                        <th>執行時間（秒）</th>
+                        <th>格式驗證</th>
+                    </tr>
+                </thead>
+
+                <tbody id="benchmark-results">
+                    <tr>
+                        <td colspan="4">等待載入比較資料...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="benchmark-message" class="notice">
+                尚未載入模型比較報告。
+            </p>
+        </div>
     </section>
 
+    <!-- AI 技術 -->
+    <section id="ai" class="section">
+        <h2>AI 技術與使用說明</h2>
+
+        <p>
+            本專題使用統一 AI Provider 介面，
+            支援 Google Gemini、OpenAI 與 Groq 模型，
+            並提供 Mock 模式進行本機測試。
+        </p>
+
+        <p>
+            使用者可以透過 .env 設定選擇 AI 模型，
+            並使用相同的資料格式進行分析。
+        </p>
+
+        <p>
+            系統使用 Pydantic 驗證 AI 輸出，
+            並透過效能比較工具記錄執行時間
+            與格式驗證結果。
+        </p>
+    </section>
+
+    <!-- 頁尾 -->
     <footer>
         <p>AI 智慧股票分析系統｜課程專題作品</p>
         <p>本系統僅供學習與資訊分析，不構成投資建議。</p>
     </footer>
+
+    <!-- JavaScript：讀取分析資料與模型比較資料 -->
+    <script>
+
+        // 載入股票分析結果
+        async function loadAnalysis() {
+
+            try {
+                const response = await fetch("analysis.json");
+
+                if (!response.ok) {
+                    throw new Error("找不到分析資料");
+                }
+
+                const data = await response.json();
+                const analysis = data.analysis;
+
+                document.getElementById("stock-title").textContent =
+                    "股票分析結果：" + data.stock_id;
+
+                document.getElementById("trend").textContent =
+                    analysis.trend;
+
+                document.getElementById("price-analysis").textContent =
+                    analysis.price_analysis;
+
+                document.getElementById("risk-analysis").textContent =
+                    analysis.risk_analysis;
+
+                document.getElementById("summary").textContent =
+                    analysis.summary;
+
+            } catch (error) {
+
+                document.getElementById("stock-title").textContent =
+                    "尚無股票分析資料";
+
+                document.getElementById("trend").textContent =
+                    "請先執行 Python 股票分析程式。";
+
+                document.getElementById("price-analysis").textContent =
+                    "尚無資料";
+
+                document.getElementById("risk-analysis").textContent =
+                    "尚無資料";
+
+                document.getElementById("summary").textContent =
+                    "尚無資料";
+            }
+        }
+
+
+        // 載入 AI 模型比較結果
+        async function loadBenchmark() {
+
+            const tbody = document.getElementById("benchmark-results");
+            const message = document.getElementById("benchmark-message");
+
+            try {
+
+                const response = await fetch("benchmark.json");
+
+                if (!response.ok) {
+                    throw new Error("找不到模型比較資料");
+                }
+
+                const results = await response.json();
+
+                if (!Array.isArray(results) || results.length === 0) {
+                    throw new Error("模型比較資料是空的");
+                }
+
+                tbody.innerHTML = "";
+
+                results.forEach(result => {
+
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        result.provider,
+                        result.status,
+                        result.elapsed_seconds,
+                        result.format_valid ? "正確" : "錯誤"
+                    ];
+
+                    values.forEach(value => {
+
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value;
+
+                        row.appendChild(cell);
+                    });
+
+                    tbody.appendChild(row);
+                });
+
+                message.textContent = "模型比較報告載入成功。";
+
+            } catch (error) {
+
+                tbody.innerHTML =
+                    '<tr><td colspan="4">尚無模型比較資料</td></tr>';
+
+                message.textContent =
+                    "請先執行 AI 模型效能比較程式。";
+            }
+        }
+
+
+        // 執行資料載入
+        loadAnalysis();
+        loadBenchmark();
+
+    </script>
 
 </body>
 </html>

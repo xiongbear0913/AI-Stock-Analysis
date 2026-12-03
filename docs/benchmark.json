@@ -1,0 +1,26 @@
+[
+    {
+        "provider": "Gemini",
+        "success": false,
+        "elapsed_seconds": 2.15,
+        "format_valid": false,
+        "status": "失敗",
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+        "provider": "OpenAI",
+        "success": false,
+        "elapsed_seconds": 0,
+        "format_valid": false,
+        "status": "未設定 API Key",
+        "error": "找不到 OPENAI_API_KEY"
+    },
+    {
+        "provider": "Groq",
+        "success": true,
+        "elapsed_seconds": 1.297,
+        "format_valid": true,
+        "status": "成功",
+        "error": null
+    }
+]
